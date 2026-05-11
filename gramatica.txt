@@ -1,0 +1,15 @@
+Program   ::= StmtList
+StmtList  ::= Stmt { ; Stmt }*
+
+Stmt      ::= Id = CExp 
+            | print ( RExp )
+            | if ( RExp ) Block [ else Block ]
+            | while ( RExp ) Block
+
+Block     ::= "{" StmtList "}"
+
+RExp      ::= CExp { ( > | < | == ) CExp }*
+CExp      ::= Expr { (+ | -) Expr }*
+Expr      ::= Term { (* | /) Term }*
+Term      ::= Factor [ ** Factor ]
+Factor    ::= Number | (RExp) |sqrt( RExp ) | Id

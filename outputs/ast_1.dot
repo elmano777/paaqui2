@@ -1,0 +1,13 @@
+digraph AST {
+  node0 [label="Programa"];
+  node1 [label="="];
+  node2 [label="x"];
+  node1 -> node2;
+  node3 [label="5"];
+  node1 -> node3;
+  node0 -> node1;
+  node4 [label="print"];
+  node5 [label="x"];
+  node4 -> node5;
+  node0 -> node4;
+}
